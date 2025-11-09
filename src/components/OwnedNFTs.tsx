@@ -10,11 +10,9 @@ const MyNFTs = () => {
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
 
-  // ✅ Initialize the SuiClient once
   const client = new SuiClient({ url: "https://fullnode.testnet.sui.io" });
 
   useEffect(() => {
-    // ⛔ Don’t fetch if wallet not connected
     if (!userAddress) {
       setLoading(false);
       return;
@@ -25,7 +23,6 @@ const MyNFTs = () => {
         setLoading(true);
         setError(null);
 
-        // ✅ Fetch all objects owned by the connected wallet
         const response = await client.getOwnedObjects({
           owner: userAddress,
           options: { showContent: true },
@@ -44,7 +41,6 @@ const MyNFTs = () => {
     fetchNFTs();
   }, [userAddress]);
 
-  // 🧭 UI section
   if (!userAddress) return <p>Please connect your wallet first.</p>;
   if (loading) return <p>Loading your NFTs...</p>;
   if (error) return <p>{error}</p>;

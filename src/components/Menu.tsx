@@ -73,7 +73,7 @@ const Menu = () => {
     }    
     return(
         <div className="menu-container">
-            <h1>NFT</h1>
+            <h1>NFT MARKETPLACE</h1>
             <div className="menu-buttons" style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
                 <button className="menu-button" onClick={() => setActivePage('mint')}>
                     Mint NFT
